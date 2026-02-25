@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let players = [
+            "Messi - Forward - 25 - 15",
+            "Ronaldo - Forward - 30 - 10",
+            "Neymar - Forward - 20 - 18",
+            "De Bruyne - Midfielder - 10 - 23",
+            "Kante - Midfielder - 3 - 5",
+            "Van Dijk - Defender - 5 - 3",
+            "Alisson - Goalkeeper - 0 - 2"
+        ];
+
+        function reportTopPerformers(minPerformance, players) {
+            let reports = players
+                .map(function(player) {
+                    let parts = player.split(" - ");
+                    let name = parts[0];
+                    let performance = Number(parts[2]) + Number(parts[3]);
+                    return { name, performance };
+                })
+                .filter(function(player) {
+                    return player.performance >= minPerformance;
+                })
+                .map(function(player) {
+                    return player.name + ": " + player.performance;
+                });
+
+            reports.forEach(function(line) {
+                console.log(line);
+            });
+
+            let totalPerformance = reports.reduce(function(sum, line) {
+                return sum + Number(line.split(": ")[1]);
+            }, 0);
+
+            console.log("Tổng hiệu suất: " + totalPerformance);
+
+            return totalPerformance;
+        }
+
+        reportTopPerformers(30, players);
+    </script>
+</body>
+</html>
